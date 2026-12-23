@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
 #include <cmath>
-#include "ecl.h"
+//#include "ecl.h"
 #include "settings.h"
 #include "defs.h"
 #include "error.h"
