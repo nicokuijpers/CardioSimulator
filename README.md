@@ -16,4 +16,4 @@ target or the limits of adaptation are reached.
 CE = contractile elastic element; SE = series elastic element; 
 PE = parallel elastic element.
 
-![image](assets/figure1.pdf)
+![image](https://github.com/nicokuijpers/CardioSimulator/blob/main/assets/figKuijpers1.pdf)
