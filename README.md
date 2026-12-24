@@ -17,5 +17,5 @@ PE = parallel elastic element.
 
 Here is a schematic overview of the model: ![overview](assets/figKuijpers1.pdf)
 
-The code base can be in folder [CircCardioSim](https://github.com/nicokuijpers/CardioSimulator/tree/main/CircCardioSim)
+The code base is in folder [CircCardioSim](https://github.com/nicokuijpers/CardioSimulator/tree/main/CircCardioSim)
 
