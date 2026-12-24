@@ -661,9 +661,6 @@ void Mechanics::writeLogFile (ostream *file)
 
     // Write alpha, beta, and gamma to file
     *file << alpha << "\t" << beta << "\t" << gamma << "\t";
-
-	// Write difference in normalized contractile force to file
-	*file << deltaForce_norm << "\t";
 }
 
 
@@ -688,10 +685,5 @@ void Mechanics::readLogFile (Scanner *scanner)
     // Read alpha, beta and gamma from file
     alpha = scanner->expectDouble();
     beta  = scanner->expectDouble();
-	// DEBUG FOR TESTING
-	// gamma = scanner->expectDouble();
-
-	// Read difference in normalized contractile force
-	// DEBUG FOR TESTING
-	// deltaForce_norm = scanner->expectDouble();
+	gamma = scanner->expectDouble();
 }
