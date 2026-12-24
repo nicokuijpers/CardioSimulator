@@ -1504,10 +1504,6 @@ void Circulation::readSpecification (string filename)
     CurSym = scanner->getNextSym();
     while (CurSym != T_EOF) 
     {
-		// DEBUG START: Print current token on screen
-		cout << "Current token = " << scanner->getCurToken() << "\n";
-		// DEBUG END
-
         if (scanner->getCurToken() == "LeftAtrium")
         {
 			// Left atrium
