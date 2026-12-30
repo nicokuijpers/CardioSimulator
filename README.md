@@ -17,7 +17,7 @@ target or the limits of adaptation are reached.
 CE = contractile elastic element; SE = series elastic element; 
 PE = parallel elastic element.
 
-Here is a schematic overview of the model: ![overview](assets/figKuijpers1.pdf
+Here is a schematic overview of the model: ![overview](assets/figKuijpers1.pdf)
 
 ## Code base
 The program is written in C++. Development started in 1999 and lasted till 2013. Recently, a Display class
