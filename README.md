@@ -50,3 +50,5 @@ cmake --build build<br>
 9. Gharaviri A, Verheule S, Eckstein J, Potse M, Kuklik P, Kuijpers NHL, Schotten U. How disruption of endo-epicardial electrical connections enhances endo-epicardial conduction during atrial fibrillation. *Europace*. 2017;19(2):308–318. doi: [10.1093/europace/euv445](https://doi.org/10.1093/europace/euv445). PMID: [28175261](https://pubmed.ncbi.nlm.nih.gov/28175261/).
 
 10. Gharaviri A, Verheule S, Eckstein J, Potse M, Krause R, Auricchio A, Kuijpers NHL, Schotten U. Effect of Na+-channel blockade on the three-dimensional substrate of atrial fibrillation in a model of endo-epicardial dissociation and transmural conduction. *Europace*. 2018;20(Suppl 3):iii69–iii76. doi: [10.1093/europace/euy236](https://doi.org/10.1093/europace/euy236). PMID: [30476060](https://pubmed.ncbi.nlm.nih.gov/30476060/).
+
+11. Kuijpers, NHL. Cardiac electrophysiology and mechanoelectric feedback: modeling and simulation. *PhD Thesis Eindhoven University of Technology, Dept Biomedical Engineering*. 2008. doi: [10.6100/IR634464](https://pure.tue.nl/ws/files/2983273/200810796.pdf).
