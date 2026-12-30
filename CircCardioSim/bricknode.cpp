@@ -158,9 +158,9 @@ void BrickNode::drawNode (Display *display, int color)
 
     // No white lines between the nodes
     bx = displayoffsetx + 
-         (int) floor(displayscale * (posx - 0.5 * getActLength()));
+         (int) round(displayscale * (posx - 0.5 * getActLength()));
     by = displayoffsety + 
-         (int) floor(displayscale * (posy - 0.5 * getWidth()));
+         (int) round(displayscale * (posy - 0.5 * getWidth()));
     bw = (int) ceil(displayscale * getActLength());
     bh = (int) ceil(displayscale * getWidth());
 

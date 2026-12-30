@@ -423,8 +423,7 @@ const double MINTRIANGLEAREA = 10e-08;
 #define MSHEXT ".msh"   // Extension for multi-level mesh file
 #define NODEXT ".nod"   // Extension for nodes file
 #define EDGEXT ".edg"   // Extension for edges file
-#define GIFEXT ".gif"   // Extension for GIF file (image)
-#define RASEXT ".ras"   // Extension for SUN raster file (image)
+#define PNGEXT ".png"   // Extension for PNG file (image)
 
 /*----- To select between different types of membrane behaviour -----*/
 const int MEM_DEFAULT            = 0;  // Default membrane behaviour (simple)

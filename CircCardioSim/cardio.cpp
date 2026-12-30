@@ -16,6 +16,7 @@
 #include "blocktissue.h"        // Block tissue
 #include "linetissue.h"         // Line tissue
 #include "display.h"            // Graphical display
+#include "display_sfml.h"       // Graphical display using SFML
 #include "monitor.h"            // Monitor files
 #include "scheduler.h"          // Scheduler
 #include "lookuptablemanager.h" // Lookup table manager
@@ -712,12 +713,15 @@ int main (int argc, char* argv[])
         CALLM(Node::setDisplayDimensions(displaywidth - COLORTABLEWIDTH,
               displayheight),"Cannot set display dimensions for nodes");
 
-        // Open display
-        display = new Display(displaywidth,displayheight);
+        // Open graphical display using SFML
+        display = new DisplaySFML(displaywidth,displayheight,"fonts/DejaVuSans.ttf");
 
         // Show color map on right side of display
         CALLM (display->showColorMap (displaywidth-50,30,50,251),
                "Cannot show color map");
+
+		// Update graphical display
+		CALLM (display->update(),"Cannot update graphical display");
 
         // Tissue configuration
         if (control->loadStatefiles())
@@ -755,10 +759,13 @@ int main (int argc, char* argv[])
             }
         }
 
-        // Save configuration as GIF image
+		// Update graphical display
+		CALLM (display->update(),"Cannot update graphical display");
+
+        // Save configuration as PNG image
         imagefilename = string(basefilename);
 		imagefilename.append("-config");
-		imagefilename.append(GIFEXT);
+		imagefilename.append(PNGEXT);
         CALLM (display->saveBox(0,0,tissuelength,tissuewidth,imagefilename),
                "Cannot save image");
     }
@@ -1007,11 +1014,14 @@ int main (int argc, char* argv[])
         CALLM (display->showColorMap (displaywidth-50,30,50,251),
                "Cannot show color map");
 
+		// Update graphical display
+		CALLM (display->update(),"Cannot update graphical display");
+
         // Save initial simulation state as image
         if (control->saveStatefiles())
         {
-            // Save initial simulation state as GIF image
-			snprintf(c_imagefilename, sizeof(c_imagefilename), "%s_%.4d%s", c_basefilename, statefilecounter, GIFEXT);
+            // Save initial simulation state as PNG image
+			snprintf(c_imagefilename, sizeof(c_imagefilename), "%s_%.4d%s", c_basefilename, statefilecounter, PNGEXT);
             imagefilename = string(c_imagefilename);   // C++ style
             CALLM(display->saveBox(0,0,tissuelength,tissuewidth,imagefilename),
                   "Cannot save image");
@@ -1356,11 +1366,14 @@ int main (int argc, char* argv[])
             CALLM (display->showColorMap (displaywidth-50,30,50,251),
                    "Cannot show color map");
 
+			// Update graphical display
+			CALLM (display->update(),"Cannot update graphical display");
+
             // Save simulaton state as image
             if (control->saveStatefiles() && simtime >= startmonitortime && simtime % savetimestep == 0 )
             {
-                // Save simulation state as GIF image
-                snprintf (c_imagefilename, sizeof(c_imagefilename), "%s_%.4d%s", c_basefilename, statefilecounter, GIFEXT); // C style
+                // Save simulation state as PNG image
+                snprintf (c_imagefilename, sizeof(c_imagefilename), "%s_%.4d%s", c_basefilename, statefilecounter, PNGEXT); // C style
                 imagefilename = string(c_imagefilename); // C++ style
                 CALLM (display->saveBox(0,0,tissuelength,tissuewidth,
                        imagefilename),"Cannot save image");
@@ -1576,8 +1589,8 @@ int main (int argc, char* argv[])
     // Save final simulation state as image (not possible for parallel program)
     if (control->showDisplay() && communicator == NULL && nr_tissues == 1)
     {
-        // Save final simulation state as GIF image
-        snprintf (c_imagefilename, sizeof(c_imagefilename), "%s-final%s", c_basefilename, GIFEXT);  // C style
+        // Save final simulation state as PNG image
+        snprintf (c_imagefilename, sizeof(c_imagefilename), "%s-final%s", c_basefilename, PNGEXT);  // C style
         imagefilename = string(c_imagefilename);      // C++ style
         CALLM (display->saveBox(0,0,tissuelength,tissuewidth,imagefilename),
                "Cannot save image");
@@ -1590,8 +1603,11 @@ int main (int argc, char* argv[])
         CALLM (tissue->drawActive(display),
                "Cannot display activation times");
 
-        // Save activation times as image
-        snprintf (c_imagefilename, sizeof(c_imagefilename), "%s-act%s", c_basefilename, GIFEXT); // C style
+		// Update graphical display
+		CALLM (display->update(),"Cannot update graphical display");
+
+        // Save activation times as PNG image
+        snprintf (c_imagefilename, sizeof(c_imagefilename), "%s-act%s", c_basefilename, PNGEXT); // C style
         imagefilename = string(c_imagefilename);     // C++ style
         CALLM (display->saveBox(0,0,tissuelength,tissuewidth,imagefilename),
                "Cannot save activation times as image");
