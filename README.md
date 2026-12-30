@@ -2,6 +2,8 @@
 Simulator of heart and circulation to investigate the effect of
 mechano-electrical coupling (MEC).
 
+## Example (see Reference 8)
+
 The entire systemic and pulmonary circulations are represented,
 including mechanical and hemo-dynamical interaction between the left ventricle (LV)
 and the right ventricle (RV).
@@ -15,9 +17,17 @@ target or the limits of adaptation are reached.
 CE = contractile elastic element; SE = series elastic element; 
 PE = parallel elastic element.
 
-Here is a schematic overview of the model: ![overview](assets/figKuijpers1.pdf)
+Here is a schematic overview of the model: ![overview](assets/figKuijpers1.pdf
 
+## Code base
+The program is written in C++. Development started in 1999 and lasted till 2013. Recently, a Display class
+was added based on SFML. 
 The code base is in folder [CircCardioSim](https://github.com/nicokuijpers/CardioSimulator/tree/main/CircCardioSim)
+
+To build the code: clone or download this repository and install SFML.
+Then go to directory CircCardioSim and type:<br>
+cmake -S . -B build<br>
+cmake --build build<br>
 
 ## References
 
